@@ -1,0 +1,13 @@
+resources:
+  pipelines:
+    pipeline_gold_curation_dlt_olympics:
+      name: Gold_Curation_DLT_olympics
+      libraries:
+        - glob:
+            include: /Workspace/Olympics
+              Project/Gold_Curation_DLT_olympics/transformations/**
+      schema: gold_curated
+      photon: true
+      catalog: olympics
+      serverless: true
+      root_path: /Workspace/Olympics Project/Gold_Curation_DLT_olympics

@@ -1,0 +1,26 @@
+resources:
+  jobs:
+    Silver_Ingestion_Job:
+      name: Silver_Ingestion_Job
+      tasks:
+        - task_key: Lookup_Parameters
+          notebook_task:
+            notebook_path: /Workspace/Olympics Project/Array_parameters
+            source: WORKSPACE
+        - task_key: Dynamically_SilverEntities_Ingestion_loop
+          depends_on:
+            - task_key: Lookup_Parameters
+          for_each_task:
+            inputs: "{{tasks.Lookup_Parameters.values.my_output}}"
+            task:
+              task_key: Dynamically_SilverEntities_Ingestion_iteration
+              notebook_task:
+                notebook_path: /Workspace/Olympics Project/silver_entities_coaches_events
+                base_parameters:
+                  source_container: "{{input.source_container}}"
+                  sink_container: "{{input.sink_container}}"
+                  folder: "{{input.folder}}"
+                source: WORKSPACE
+      queue:
+        enabled: true
+      performance_target: PERFORMANCE_OPTIMIZED
